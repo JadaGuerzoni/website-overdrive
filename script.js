@@ -2,11 +2,39 @@
 // Pas deze datum aan zodra de echte datum van Rally 2026 gekend is.
 const NEXT_EVENT_DATE = new Date('2027-05-09T09:00:00');
 
-// ===== Loader =====
-window.addEventListener('load', () => {
+// ===== Loader: OVERDRIVE + toerenteller 0 -> 80 =====
+(() => {
   const loader = document.getElementById('loader');
-  setTimeout(() => loader.classList.add('is-hidden'), 350);
-});
+  if (!loader) return;
+  const countEl = document.getElementById('loaderCount');
+  const barEl = document.getElementById('loaderBar');
+  const MAX_RPM = 80;
+  const REV_DELAY = 250; // ms
+  const REV_TIME = 1500; // ms
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, Math.max(0, (now - start - REV_DELAY) / REV_TIME));
+    const v = easeInOutCubic(t) * MAX_RPM;
+    if (countEl) countEl.textContent = Math.round(v);
+    if (barEl) barEl.style.transform = `scaleX(${v / MAX_RPM})`;
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  const minShown = new Promise((r) => setTimeout(r, REV_DELAY + REV_TIME + 150));
+  const pageLoaded = new Promise((r) =>
+    document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true })
+  );
+  const failsafe = new Promise((r) => setTimeout(r, 6000));
+
+  Promise.race([Promise.all([minShown, pageLoaded]), failsafe]).then(() => {
+    loader.classList.add('is-leaving');
+    setTimeout(() => loader.classList.add('is-hidden'), 350);
+    setTimeout(() => loader.remove(), 1500);
+  });
+})();
 
 // ===== Sticky nav background =====
 const nav = document.getElementById('nav');
@@ -28,6 +56,7 @@ const setNavOpen = (isOpen) => {
   navLinks.classList.toggle('is-open', isOpen);
   navBackdrop.classList.toggle('is-open', isOpen);
   navToggle.setAttribute('aria-expanded', String(isOpen));
+  navToggle.setAttribute('aria-label', isOpen ? 'Menu sluiten' : 'Menu openen');
   document.body.classList.toggle('nav-open', isOpen);
 };
 
@@ -73,27 +102,22 @@ const revealObserver = new IntersectionObserver(
 );
 revealTargets.forEach((t) => revealObserver.observe(t));
 
-// ===== Gauge: draw ticks + animate needle/countdown =====
+// ===== Gauge: toerenteller-wijzerplaat (270°) die naar het aantal dagen draait =====
+const DIAL_START = 135; // graden: linksonder
+const DIAL_SWEEP = 270; // tot rechtsonder
+
 function buildGaugeTicks() {
   const group = document.getElementById('gaugeTicks');
   if (!group) return;
-
-  const cx = 160,
-    cy = 170,
-    rOuter = 95,
-    rInner = 78;
-  const startAngle = -180,
-    endAngle = 0; // half circle, degrees
-  const tickCount = 20;
+  const cx = 200,
+    cy = 200;
   let svg = '';
-  for (let i = 0; i <= tickCount; i++) {
-    const angle = startAngle + (endAngle - startAngle) * (i / tickCount);
-    const rad = (angle * Math.PI) / 180;
-    const x1 = cx + rInner * Math.cos(rad);
-    const y1 = cy + rInner * Math.sin(rad);
-    const x2 = cx + rOuter * Math.cos(rad);
-    const y2 = cy + rOuter * Math.sin(rad);
-    svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="gauge-tick"/>`;
+  for (let i = 0; i <= 54; i++) {
+    const a = ((DIAL_START + (DIAL_SWEEP * i) / 54) * Math.PI) / 180;
+    const major = i % 6 === 0;
+    const r1 = major ? 164 : 172,
+      r2 = 182;
+    svg += `<line class="${major ? 'is-major' : ''}" x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}"/>`;
   }
   group.innerHTML = svg;
 }
@@ -101,38 +125,53 @@ function buildGaugeTicks() {
 function updateCountdown() {
   const daysLeftEl = document.getElementById('daysLeft');
   const eventDateEl = document.getElementById('eventDate');
-  const needle = document.getElementById('gaugeNeedle');
   const yearEl = document.getElementById('nextYear');
-  if (!daysLeftEl || !eventDateEl || !needle || !yearEl) return;
+  if (!daysLeftEl || !eventDateEl || !yearEl) return;
 
-  const now = new Date();
-  const diffMs = NEXT_EVENT_DATE - now;
-
+  const diffMs = NEXT_EVENT_DATE - new Date();
   yearEl.textContent = NEXT_EVENT_DATE.getFullYear();
-
   const formatted = NEXT_EVENT_DATE.toLocaleDateString('nl-BE', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
 
-  if (diffMs <= 0) {
-    daysLeftEl.textContent = '🏁';
-    eventDateEl.textContent = `Vandaag is het zover — ${formatted}`;
-    needle.style.transform = 'rotate(90deg)';
-    return;
-  }
+  const days = Math.max(0, Math.ceil(diffMs / 864e5));
+  eventDateEl.textContent = diffMs <= 0 ? `Vandaag is het zover — ${formatted}` : formatted;
 
-  const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  daysLeftEl.textContent = daysLeft;
-  eventDateEl.textContent = formatted;
+  // Wijzer + gekleurde boog animeren van 0 naar de huidige stand
+  const fill = document.getElementById('dialFill');
+  const needle = document.getElementById('dialNeedle');
+  const circ = 2 * Math.PI * 150;
+  const arcLen = circ * (DIAL_SWEEP / 360);
+  const progress = Math.min(Math.max(1 - days / 365, 0), 1);
+  if (fill) fill.setAttribute('transform', `rotate(${DIAL_START} 200 200)`);
 
-  // Needle sweeps across a 90-degree-per-side gauge based on a rough
-  // "planning horizon" of ~365 days out. Clamp so it stays on the dial.
-  const horizonDays = 365;
-  const progress = Math.min(Math.max(1 - daysLeft / horizonDays, 0), 1);
-  const angleDeg = -90 + progress * 180; // -90 (left) -> +90 (right)
-  needle.style.transform = `rotate(${angleDeg}deg)`;
+  const render = (p, d) => {
+    if (fill) fill.style.strokeDasharray = `${arcLen * p} ${circ}`;
+    if (needle) needle.setAttribute('transform', `rotate(${DIAL_START + 90 + DIAL_SWEEP * p} 200 200)`);
+    daysLeftEl.textContent = diffMs <= 0 ? '🏁' : Math.round(d);
+  };
+  render(0, 0);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return render(progress, days);
+
+  const DURATION = 2600;
+  const easeInOutExpo = (t) =>
+    t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
+  const run = () => {
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / DURATION);
+      const e = easeInOutExpo(t);
+      render(progress * e, days * e);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  // Start pas als het laadscherm weg is
+  setTimeout(run, document.getElementById('loader') ? 2100 : 200);
 }
 
 buildGaugeTicks();

@@ -7,7 +7,7 @@
 <meta name="description" content="Terugblik op Rally 2026: programma, sfeerbeelden en dank aan onze sponsors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 
@@ -16,25 +16,28 @@
 <body>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="0 0 200 200" class="loader-gauge">
-    <circle cx="100" cy="100" r="80" class="loader-ring"/>
-  </svg>
+  <i class="loader-stripe"></i>
+  <div class="loader-inner">
+    <p class="loader-word"><span style="--i:0">2</span><span style="--i:1">0</span><span style="--i:2">2</span><span style="--i:3">6</span></p>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+    <p class="loader-rpm"><span id="loaderCount">0</span><small>× 100 rpm</small></p>
+  </div>
 </div>
 
 <header class="nav" id="nav">
-  <a href="index.html" class="nav-brand">
-    <img src="images/niuewlogo.jpg" alt="Overdrive" class="nav-logo">
+  <a href="index.html" class="nav-brand" aria-label="Overdrive — home">
+    <img src="images/niuewlogo.jpg" alt="" class="nav-logo">
+    <span class="nav-word">Overdrive</span>
   </a>
-  <nav class="nav-links" id="navLinks">
-    <a href="index.html#evenementen">Evenementen</a>
-    <a href="rally2027.html">Editie 2027</a>
-    <a href="rally2027.html#sponsors">Sponsorpakketten</a>
-    <a href="index.html#wie-zijn-we">Wie zijn we</a>
-    <a href="#sponsorwand">Sponsors</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+  <nav class="nav-links" id="navLinks" aria-label="Hoofdmenu">
+    <a href="index.html#evenementen">Edities</a>
+    <a href="#fotos" data-nav>Foto's</a>
+    <a href="#sponsorwand" data-nav>Sponsors</a>
+    <a href="#contact" data-nav>Contact</a>
+    <a href="rally2027.html" class="nav-cta">Rally 2027</a>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
-    <span></span><span></span><span></span>
+    <span></span><span></span>
   </button>
 </header>
 
@@ -46,7 +49,7 @@
 
   <section class="page-hero">
     <p class="eyebrow"><span class="eyebrow-dash"></span>Terugblik<span class="eyebrow-dash"></span></p>
-    <h1 class="page-hero-title">RALLY <span class="accent">2026</span></h1>
+    <h1 class="page-hero-title">Rally <em class="accent">2026</em></h1>
     <p class="page-hero-tagline">17 mei 2026</p>
     <span class="status-pill">Voltooid</span>
   </section>
@@ -55,8 +58,8 @@
   <!-- STATS -->
    <section class="section" id="stats">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Statistieken</h2>
+      <p class="eyebrow">Statistieken</p>
+      <h2 class="display-s">Onze eerste editie,<br><em>in cijfers.</em></h2>
     </div>
   <div class="stat-grid" style="--edition-color:#2b3fb0;">
     <div class="stat-card">
@@ -82,9 +85,8 @@
 
   <section class="section section-alt" id="programma">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Programma</h2>
-      <p class="section-sub">Zo verliep de dag.</p>
+      <p class="eyebrow">Programma</p>
+      <h2 class="display-s">Zo verliep<br><em>de dag.</em></h2>
     </div>
 
     <div class="timeline">
@@ -128,9 +130,9 @@
 
   <section class="section" id="fotos">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Foto's</h2>
-      <p class="section-sub">Sfeerbeelden van de dag. Nog niet genoeg gezien? </p>
+      <p class="eyebrow">Foto's</p>
+      <h2 class="display-s">Sfeerbeelden<br><em>van de dag.</em></h2>
+      <p class="section-sub">Nog niet genoeg gezien?</p>
       <a href="https://drive.google.com/drive/folders/1KmbII7BZd3j06BNtIY8hn1Jp9V_P7p_y?usp=sharing" class="btn btn-primary gallery-link" target="_blank">Bekijk fotoalbum</a>
         
     </div>
@@ -149,8 +151,7 @@
 
   <section class="section section-alt sponsor-wall" id="sponsorwand">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Deze editie was mogelijk gemaakt door onze sponsors</h2>
+      <p class="eyebrow">Deze editie werd mogelijk gemaakt door</p>
     </div>
     <div class="sponsor-marquee" aria-label="Doorlopende sponsorband">
       <div class="sfeer-track" id="sfeerTrack">
@@ -168,7 +169,8 @@
 <footer class="contact" id="contact">
   <div class="contact-inner">
     <div class="contact-title">
-      <h2>Contact</h2>
+      <p class="eyebrow">Contact</p>
+      <h2 class="display-s">Laten we<br><em>praten.</em></h2>
       <p>Vragen over de rally, sponsoring of deelname? Stuur ons gerust een bericht.</p>
     </div>
     <div class="contact-layout">

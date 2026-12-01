@@ -7,7 +7,7 @@
 <meta name="description" content="Programma en inschrijving voor Rally 2027, georganiseerd door Overdrive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 
@@ -16,25 +16,29 @@
 <body>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="0 0 200 200" class="loader-gauge">
-    <circle cx="100" cy="100" r="80" class="loader-ring"/>
-  </svg>
+  <i class="loader-stripe"></i>
+  <div class="loader-inner">
+    <p class="loader-word"><span style="--i:0">2</span><span style="--i:1">0</span><span style="--i:2">2</span><span style="--i:3">7</span></p>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+    <p class="loader-rpm"><span id="loaderCount">0</span><small>× 100 rpm</small></p>
+  </div>
 </div>
 
 <header class="nav" id="nav">
-  <a href="index.html" class="nav-brand">
-    <img src="images/niuewlogo.jpg" alt="Overdrive" class="nav-logo">
+  <a href="index.html" class="nav-brand" aria-label="Overdrive — home">
+    <img src="images/niuewlogo.jpg" alt="" class="nav-logo">
+    <span class="nav-word">Overdrive</span>
   </a>
-  <nav class="nav-links" id="navLinks">
-    <a href="index.html#evenementen">Evenementen</a>
-    <a href="rally2027.html">Editie 2027</a>
-    <a href="#sponsors">Sponsorpakketten</a>
+  <nav class="nav-links" id="navLinks" aria-label="Hoofdmenu">
+    <a href="index.html#evenementen">Edities</a>
+    <a href="index.html#fotos">Galerij</a>
     <a href="index.html#wie-zijn-we">Wie zijn we</a>
-    <a href="#sponsorwand">Sponsors</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <a href="#sponsors" data-nav>Sponsoring</a>
+    <a href="#contact" data-nav>Contact</a>
+    <a href="#inschrijven" class="nav-cta">Inschrijven</a>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
-    <span></span><span></span><span></span>
+    <span></span><span></span>
   </button>
 </header>
 
@@ -46,7 +50,7 @@
 
   <section class="page-hero">
     <p class="eyebrow"><span class="eyebrow-dash"></span>Volgende editie<span class="eyebrow-dash"></span></p>
-    <h1 class="page-hero-title">RALLY <span class="accent">2027</span></h1>
+    <h1 class="page-hero-title">Rally <em class="accent">2027</em></h1>
     <p class="page-hero-tagline">9 mei 2027</p>
     <span class="status-pill">Inschrijvingen starten binnenkort</span>
   </section>
@@ -55,8 +59,8 @@
   <!-- STATS -->
    <section class="section" id="stats">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Statistieken</h2>
+      <p class="eyebrow">Statistieken</p>
+      <h2 class="display-s">Rally 2027,<br><em>in cijfers.</em></h2>
     </div>
   <div class="stat-grid" style="--edition-color:#1f5c42;">
     <div class="stat-card">
@@ -80,11 +84,10 @@
 
   <section class="section section-alt" id="programma">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Programma</h2>  
+      <p class="eyebrow">Programma 2027 · Voorlopig dagschema</p>
+      <h2 class="display-s">De dag, <em>kilometer per kilometer.</em></h2>
       <!-- <p class="section-sub">Coming soon ...</p> -->
 
-      <p class="section-sub">Voorlopig dagschema.</p>
       <p class="section-sub extra">Definitieve tijden en parcours volgen zodra alles bevestigd is.</p>
 
     </div>
@@ -137,34 +140,17 @@
 
   <section class="section" id="inschrijven">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Inschrijven particulier</h2>
-      <p class="section-sub">Inschrijven als bedrijf?</p>
-      <p class="section-sub extra"><a href="#sponsors">Bekijk onze sponsorpakketten of contacteer ons gerust.</a></p>
+      <p class="eyebrow">Inschrijven particulier</p>
+      <h2 class="display-s">In vier stappen<br><em>aan de start.</em></h2>
+      <p class="section-sub">Inschrijven als bedrijf? <a href="#sponsors" class="link-under">Bekijk onze sponsorpakketten</a> of <a href="#contact" class="link-under">contacteer ons gerust</a>.</p>
     </div>
 
-    <div class="register-grid">
-      <div class="register-step">
-        <span class="step-num">Stap 1</span>
-        <h4>Formulier</h4>
-        <p>Vul onderstaande formulier volledig in.</p>
-      </div>
-      <div class="register-step">
-        <span class="step-num">Stap 2</span>
-        <h4>Reseverings bevestiging</h4>
-        <p>Je ontvangt een bevestigings mail van google met al je antwoorden.</p>
-      </div>
-      <div class="register-step">
-        <span class="step-num">Stap 3</span>
-        <h4>Betaling</h4>
-        <p>Rond je inschrijving af met het correcte bedrag te betalen en alle gegevens er bij te zetten. Je plaats staat dan definitief vast.</p>
-      </div>
-      <div class="register-step">
-        <span class="step-num">Stap 4</span>
-        <h4>Bevestiging betaling</h4>
-        <p>U krijgt een mail van de organisatie om uw betaling te bevestegen. En tot op de dag zelf!</p>
-      </div>
-    </div>
+    <ol class="steps">
+      <li><span class="step-n">01</span><h4>Formulier</h4><p>Vul het inschrijvingsformulier volledig in.</p></li>
+      <li><span class="step-n">02</span><h4>Reservatiebevestiging</h4><p>Je ontvangt een bevestigingsmail van Google met al je antwoorden.</p></li>
+      <li><span class="step-n">03</span><h4>Betaling</h4><p>Rond je inschrijving af door het correcte bedrag te betalen met alle gegevens erbij. Je plaats staat dan definitief vast.</p></li>
+      <li><span class="step-n">04</span><h4>Bevestiging betaling</h4><p>Je krijgt een mail van de organisatie die je betaling bevestigt. Tot op de dag zelf!</p></li>
+    </ol>
 
     <div class="register-cta">
       <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe7y9_9nQu3ncm6L4Ep4wLxi4LknWf1o-mXnm60uE2G9TZfng/viewform?usp=dialog" target="_blank">Inschrijvings formulier</a>
@@ -174,8 +160,8 @@
   <!-- SPONSORS -->
   <section class="section section-alt" id="sponsors">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Sponsorpakketten</h2>
+      <p class="eyebrow">Sponsorpakketten 2027</p>
+      <h2 class="display-s">Steun Overdrive,<br><em>rijd zelf mee.</em></h2>
       <!-- <p class="section-sub">Steun Overdrive.</p> -->
     </div>
 
@@ -232,8 +218,7 @@
 <!-- 
   <section class="section section-alt sponsor-wall" id="sponsorwand">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Deze editie was mogelijk gemaakt door onze sponsors</h2>
+      <p class="eyebrow">Mogelijk gemaakt door onze sponsors</p>
     </div>
     <div class="sponsor-marquee" aria-label="Doorlopende sponsorband">
       <div class="sfeer-track" id="sfeerTrack">
@@ -251,7 +236,8 @@
 <footer class="contact" id="contact">
   <div class="contact-inner">
     <div class="contact-title">
-      <h2>Contact</h2>
+      <p class="eyebrow">Contact</p>
+      <h2 class="display-s">Laten we<br><em>praten.</em></h2>
       <p>Vragen over de rally, sponsoring of deelname? Stuur ons gerust een bericht.</p>
     </div>
     <div class="contact-layout">

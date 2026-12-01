@@ -7,34 +7,38 @@
     <meta name="description" content="Overdrive organiseert rally-evenementen en cruises voor liefhebbers van oldtimers, moderne bolides en 4x4's.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 </head>
 <body>
 
-<!-- Gauge sweep loader -->
+<!-- Loader -->
 <div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="0 0 200 200" class="loader-gauge">
-    <circle cx="100" cy="100" r="80" class="loader-ring"/>
-  </svg>
+  <i class="loader-stripe"></i>
+  <div class="loader-inner">
+    <p class="loader-word"><span style="--i:0">O</span><span style="--i:1">V</span><span style="--i:2">E</span><span style="--i:3">R</span><span style="--i:4">D</span><span style="--i:5">R</span><span style="--i:6">I</span><span style="--i:7">V</span><span style="--i:8">E</span></p>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+    <p class="loader-rpm"><span id="loaderCount">0</span><small>× 100 rpm</small></p>
+  </div>
 </div>
 
 <!-- NAV -->
 <header class="nav" id="nav">
-  <a href="#top" class="nav-brand">
-    <img src="images/niuewlogo.jpg" alt="Overdrive" class="nav-logo">
+  <a href="#top" class="nav-brand" aria-label="Overdrive — naar boven">
+    <img src="images/niuewlogo.jpg" alt="" class="nav-logo">
+    <span class="nav-word">Overdrive</span>
   </a>
-  <nav class="nav-links" id="navLinks">
-    <a href="#evenementen" data-nav>Evenementen</a>
-    <a href="rally2027.html">Editie 2027</a>
-    <a href="rally2027.html#sponsors">Sponsorpakketten</a>
+  <nav class="nav-links" id="navLinks" aria-label="Hoofdmenu">
+    <a href="#evenementen" data-nav>Edities</a>
+    <a href="#fotos" data-nav>Galerij</a>
     <a href="#wie-zijn-we" data-nav>Wie zijn we</a>
-    <a href="#sponsorwand" data-nav>Sponsors</a>
-    <a href="#contact" data-nav class="nav-cta">Contact</a>
+    <a href="rally2027.html#sponsors">Sponsoring</a>
+    <a href="#contact" data-nav>Contact</a>
+    <a href="rally2027.html#inschrijven" class="nav-cta">Inschrijven</a>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
-    <span></span><span></span><span></span>
+    <span></span><span></span>
   </button>
 </header>
 
@@ -48,18 +52,28 @@
     <div class="hero-video-overlay" aria-hidden="true"></div>
     <div class="hero-inner">
       <p class="eyebrow"><span class="eyebrow-dash"></span>Volgend evenement<span class="eyebrow-dash"></span></p>
-      <h1 class="hero-title">RALLY <span class="hero-year" id="nextYear">2027</span></h1>
+      <h1 class="hero-title">Rally <em class="hero-year" id="nextYear">2027</em></h1>
       <p class="hero-tagline">Pure cars, pure fun.</p>
 
       <div class="gauge-block">
-        <svg viewBox="0 0 320 200" class="gauge" id="gauge" role="img" aria-label="Countdown gauge naar volgend evenement">
+        <svg viewBox="10 10 380 340" class="gauge" id="gauge" role="img" aria-label="Teller: dagen tot het volgende evenement">
+          <defs>
+            <linearGradient id="dialArc" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#43458a"/>
+              <stop offset="1" stop-color="#dc3a30"/>
+            </linearGradient>
+          </defs>
           <g id="gaugeTicks"></g>
-          <line id="gaugeNeedle" x1="160" y1="170" x2="160" y2="60" class="gauge-needle"/>
-          <circle cx="160" cy="170" r="8" class="gauge-hub"/>
+          <circle cx="200" cy="200" r="150" class="dial-track"/>
+          <circle cx="200" cy="200" r="150" class="dial-fill" id="dialFill"/>
+          <g id="dialNeedle" class="dial-needle">
+            <line x1="200" y1="200" x2="200" y2="70"/>
+            <circle cx="200" cy="200" r="9"/>
+          </g>
         </svg>
         <div class="gauge-readout">
-          <span class="gauge-number" id="daysLeft">--</span>
-          <span class="gauge-label">dagen te gaan</span>
+          <span class="gauge-number" id="daysLeft">0</span>
+          <span class="gauge-label">dagen tot de start</span>
         </div>
       </div>
 
@@ -72,41 +86,43 @@
   <!-- EVENEMENTEN -->
   <section class="section" id="evenementen">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Evenementen</h2>
-      <p class="section-sub">Elke editie krijgt zijn eigen kleur. Rijd mee, of kom kijken.</p>
+      <p class="eyebrow">Evenementen</p>
+      <h2 class="display-s">Rijd mee,<br><em>of kom kijken.</em></h2>
+      <p class="section-sub">Elke editie krijgt zijn eigen kleur.</p>
     </div>
 
     <div class="event-grid">
       <a class="event-card is-next" style="--edition-color:#2b3fb0;" href="rally2026.html">
         <div class="event-card-top">
           <span class="event-tag">Vorige editie</span>
-          <span class="event-year">2026</span>
+          <span class="event-year">17.05.2026</span>
         </div>
-        <h3>Rally 2026</h3>
-        <p>Donkerblauw thema. Onze eerste en zeer succesvolle editie</p>
+        <h3>Rally <em>2026</em></h3>
+        <p>Donkerblauw thema. Onze eerste en zeer succesvolle editie.</p>
         <div class="event-chips">
           <span>Oldtimers</span><span>Moderne sportwagens</span><span>4x4</span>
         </div>
+        <!-- <span class="event-link">Bekijk de terugblik <i>→</i></span> -->
     </a>
 
-      <a class="event-card" style="--edition-color:#1f5c42;" href="rally2027.html">
+      <a class="event-card is-green" style="--edition-color:#1f5c42;" href="rally2027.html">
         <div class="event-card-top">
-          <span class="event-tag">In voorbereiding</span>
-          <span class="event-year">2027</span>
+          <span class="event-tag is-live">In voorbereiding</span>
+          <span class="event-year">09.05.2027</span>
         </div>
-        <h3>Rally 2027</h3>
+        <h3>Rally <em>2027</em></h3>
         <p>Donkergroen thema. Parcours en inschrijvingen volgen binnenkort. Hou deze pagina in de gaten.</p>
         <div class="event-chips">
           <span>Oldtimers</span><span>Moderne sportwagens</span><span>4x4</span>
         </div>
+        <!-- <span class="event-link">Bekijk Rally 2027 <i>→</i></span> -->
     </a>
 
       <article class="event-card event-card-ghost">
         <div class="event-card-top">
           <span class="event-tag">Toekomst</span>
         </div>
-        <h3>Er komen er zeker nog meer</h3>
+        <h3>Er komen er<br><em>zeker nog meer.</em></h3>
         <p>Naast onze jaarlijkse rally zijn wij ook al aan het kijken voor nog andere evenementen te organiseren.</p>
       </article>
     </div>
@@ -115,8 +131,8 @@
   <!-- FOTO'S VORIGE EDITIES -->
   <section class="section section-alt" id="fotos">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Sfeerfoto's van vorige edities</h2>
+      <p class="eyebrow">Sfeerbeelden</p>
+      <h2 class="display-s">Vorige <em>edities.</em></h2>
       <!-- <p class="section-sub">Enkele</p> -->
       <!-- <a href="https://drive.google.com/drive/folders/1KmbII7BZd3j06BNtIY8hn1Jp9V_P7p_y?usp=sharing" class="btn btn-primary gallery-link" target="_blank">Bekijk fotoalbum</a> -->
     </div>
@@ -134,8 +150,8 @@
   <!-- WIE ZIJN WE -->
   <section class="section" id="wie-zijn-we">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Wie zijn we</h2>
+      <p class="eyebrow">Wie zijn we</p>
+      <h2 class="display-s">Twee vrienden.<br><em>Een passie.</em></h2>
       <!-- <p class="section-sub">Twee autoliefhebbers met een gedeelde passie voor alle soorten wagens.</p> -->
     </div>
 
@@ -143,7 +159,7 @@
       <div class="about-content">
         <div class="founding-story">
           <!-- <span class="founding-badge">Het ontstaan</span> -->
-          <p>Overdrive begon met twee autoliefhebbers en een gedeelde droom: een rally organiseren zoals zij die zelf zouden willen rijden. Wat startte als een idee tussen vrienden, groeide uit tot een terugkerend evenement voor iedereen met benzine in de aderen — pure cars, pure fun.</p>
+          <p>Overdrive begon met twee autoliefhebbers en een gedeelde droom: een rally organiseren zoals zij die zelf zouden willen rijden. Wat startte als een idee tussen vrienden, groeide uit tot een terugkerend evenement voor iedereen met benzine in de aderen.</p>
         </div>
 
         <div class="crew-list">
@@ -166,14 +182,14 @@
             <span class="crew-number" aria-hidden="true">JG</span>
             <div class="crew-info">
               <h3>Jada Guerzoni</h3>
-              <p class="person-role">Wesbite & Helpende hand</p>
+              <p class="person-role">Wesbite & Organisatie</p>
             </div>
           </div>
           <div class="crew-row crew-row-helper">
             <span class="crew-number" aria-hidden="true">LS</span>
             <div class="crew-info">
               <h3>Lara Standaert</h3>
-              <p class="person-role">Helpende hand</p>
+              <p class="person-role">Organisatie</p>
             </div>
           </div>
         </div>
@@ -197,8 +213,7 @@
 
    <section class="section section-alt sponsor-wall" id="sponsorwand">
     <div class="section-head">
-      <span class="gauge-tick-mark" aria-hidden="true"></span>
-      <h2>Mogelijk gemaakt door onze sponsors</h2>
+      <p class="eyebrow">Mogelijk gemaakt door onze sponsors</p>
     </div>
     <div class="sponsor-marquee" aria-label="Doorlopende sponsorband">
       <div class="sfeer-track" id="sfeerTrack">
@@ -223,7 +238,8 @@
 <footer class="contact" id="contact">
   <div class="contact-inner">
     <div class="contact-title">
-      <h2>Contact</h2>
+      <p class="eyebrow">Contact</p>
+      <h2 class="display-s">Laten we<br><em>praten.</em></h2>
       <p>Vragen over de rally, sponsoring of deelname? Stuur ons gerust een bericht.</p>
     </div>
     <div class="contact-layout">
