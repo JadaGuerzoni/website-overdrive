@@ -1092,11 +1092,11 @@ ul {
   z-index: 2;
 }
 .page-hero .eyebrow {
-  color: var(--edition-color, var(--red));
+  color: var(--muted);
   justify-content: center;
 }
 .page-hero .eyebrow-dash {
-  background: var(--edition-color, var(--red));
+  background: var(--muted);
 }
 .page-hero-title {
   font-family: var(--font-display);
@@ -1123,8 +1123,8 @@ ul {
   letter-spacing: 0.08em;
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid var(--edition-color, var(--red));
-  color: var(--edition-color, var(--red));
+  border: 1px solid var(--muted);
+  color: var(--muted);
 }
 
 /* Programma tijdlijn */
@@ -1145,7 +1145,7 @@ ul {
 }
 .timeline-time {
   font-family: var(--font-mono);
-  color: var(--edition-color, var(--red));
+  color: var(--muted);
   font-size: 0.95rem;
   padding-top: 2px;
 }
@@ -1373,7 +1373,7 @@ ul {
 }
 .founding-story p {
   color: var(--white);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   line-height: 1.6;
 }
 @media (max-width: 900px) {
@@ -1586,4 +1586,94 @@ body.nav-open {
   /* background: rgba(220, 58, 48, 0.14); */
   /* box-shadow: 0 0 24px rgba(220, 58, 48, 0.35); */
   margin-bottom: 30px;
+}
+
+/* ===== 404-pagina ===== */
+.notfound {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 130px var(--pad) 80px;
+  text-align: center;
+}
+.notfound-inner {
+  display: grid;
+  justify-items: center;
+  max-width: 760px;
+}
+.notfound-eyebrow {
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--paper-dim);
+  margin-bottom: 10px;
+}
+.notfound-eyebrow::before,
+.notfound-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--sand);
+}
+.notfound-gauge {
+  width: min(300px, 70vw, 34vh);
+  margin: 10px auto 28px;
+}
+/* boog helemaal vol: de teller staat in het rood */
+.notfound-fill {
+  stroke-dasharray: 707 943;
+  animation: notfound-fill 1.6s var(--ease-out) both;
+}
+.notfound-needle {
+  transform-origin: 200px 200px;
+  animation:
+    notfound-rev 1.6s var(--ease-out) both,
+    notfound-limiter 0.12s linear 1.6s infinite alternate;
+}
+@keyframes notfound-fill {
+  from {
+    stroke-dasharray: 0 943;
+  }
+}
+@keyframes notfound-rev {
+  from {
+    transform: rotate(-135deg);
+  }
+  to {
+    transform: rotate(132deg);
+  }
+}
+@keyframes notfound-limiter {
+  from {
+    transform: rotate(132deg);
+  }
+  to {
+    transform: rotate(128deg);
+  }
+}
+.notfound-title {
+  margin-top: 6px;
+}
+.notfound-text {
+  margin-top: 24px;
+  max-width: 44ch;
+  color: var(--paper-dim);
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .notfound-fill,
+  .notfound-needle {
+    animation: none;
+  }
+  .notfound-needle {
+    transform: rotate(132deg);
+  }
 }

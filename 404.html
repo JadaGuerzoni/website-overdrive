@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagina niet gevonden — Overdrive</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Absolute paden incl. /website-overdrive/ (GitHub Pages-submap): een 404-pagina wordt op elke foute URL getoond, dus relatieve paden zouden breken -->
+<link rel="stylesheet" href="/website-overdrive/style.css">
+<link rel="icon" type="image/x-icon" href="/website-overdrive/images/favicon.ico">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="/website-overdrive/index.html" class="nav-brand" aria-label="Overdrive — home">
+    <img src="/website-overdrive/images/niuewlogo.jpg" alt="" class="nav-logo">
+    <span class="nav-word">Overdrive</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Hoofdmenu">
+    <a href="/website-overdrive/index.html#evenementen">Edities</a>
+    <a href="/website-overdrive/index.html#fotos">Galerij</a>
+    <a href="/website-overdrive/index.html#wie-zijn-we">Wie zijn we</a>
+    <a href="/website-overdrive/rally2027.html#sponsors">Sponsoring</a>
+    <a href="/website-overdrive/index.html#contact">Contact</a>
+    <a href="/website-overdrive/rally2027.html#inschrijven" class="nav-cta">Inschrijven</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main class="notfound">
+  <div class="notfound-inner">
+    <p class="eyebrow notfound-eyebrow">Foutcode 404</p>
+
+    <div class="gauge-block notfound-gauge">
+      <svg viewBox="10 10 380 340" class="gauge" role="img" aria-label="Toerenteller in het rood">
+        <defs>
+          <linearGradient id="dialArc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#43458a"/>
+            <stop offset="1" stop-color="#dc3a30"/>
+          </linearGradient>
+        </defs>
+        <g id="gaugeTicks"></g>
+        <circle cx="200" cy="200" r="150" class="dial-track"/>
+        <circle cx="200" cy="200" r="150" class="dial-fill notfound-fill" transform="rotate(135 200 200)"/>
+        <g class="dial-needle notfound-needle">
+          <line x1="200" y1="200" x2="200" y2="70"/>
+          <circle cx="200" cy="200" r="9"/>
+        </g>
+      </svg>
+      <div class="gauge-readout">
+        <span class="gauge-number">404</span>
+        <span class="gauge-label">pagina niet gevonden</span>
+      </div>
+    </div>
+
+    <h1 class="display-s notfound-title">Van de route<br><em>afgeraakt.</em></h1>
+    <p class="notfound-text">Deze pagina bestaat niet (meer). Geen paniek: keer terug naar de start of bekijk de volgende editie.</p>
+
+    <div class="notfound-actions">
+      <a href="/website-overdrive/index.html" class="btn btn-primary">Terug naar home</a>
+      <a href="/website-overdrive/rally2027.html" class="btn btn-ghost">Bekijk Rally 2027</a>
+    </div>
+  </div>
+</main>
+
+<script src="/website-overdrive/script.js"></script>
+</body>
+</html>
