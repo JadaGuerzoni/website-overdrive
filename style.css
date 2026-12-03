@@ -608,7 +608,8 @@ ul {
 }
 .display-s em {
   font-style: italic;
-  padding-right: 0.06em;
+  padding: 0.15em 0.2em;
+  margin: 0 -0.2em;
   background: var(--red-grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1146,7 +1147,9 @@ ul {
 /* Rally 2026: jaartal in de titel met (blauwe) gradient, zoals de luxe-versie */
 .page-hero-title em.accent.is-grad {
   font-style: italic;
-  padding-right: 0.06em;
+  /* schuine cijfers steken links/rechts uit: extra ruimte zodat de gradient niets afknipt */
+  padding: 0.15em 0.25em;
+  margin: 0 -0.25em;
   background: var(--red-grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1720,4 +1723,11 @@ body.nav-open {
   .notfound-needle {
     transform: rotate(132deg);
   }
+}
+
+/* "Laten we praten." blijft op elke pagina rood, ook op de blauwe/groene editiepagina's */
+.contact-title .display-s em {
+  background: linear-gradient(120deg, #f0604f 0%, #dc3a30 50%, #b5271f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
