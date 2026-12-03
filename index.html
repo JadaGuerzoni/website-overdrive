@@ -260,7 +260,7 @@
         </ul>
       </aside>
 
-      <form class="contact-form" id="contactForm" action="https://formsubmit.co/Overdrivecarevents@gmail.com" method="POST">
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <div class="form-row">
           <label class="form-field">
             <span>Naam</span>
@@ -279,9 +279,11 @@
           <span>Bericht</span>
           <textarea name="Bericht" rows="5" required></textarea>
         </label>
-        <input type="hidden" name="_subject" value="Nieuw bericht via de Overdrive website">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Web3Forms: berichten gaan naar het e-mailadres dat bij deze access key hoort -->
+        <input type="hidden" name="access_key" value="097a17e2-2591-4c2d-99de-387d5ad6d931">
+        <input type="hidden" name="subject" value="Nieuw bericht via de Overdrive website">
+        <input type="hidden" name="from_name" value="Overdrive website">
+        <input type="checkbox" name="botcheck" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn-primary">Verzenden</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>

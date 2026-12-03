@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="icon" type="image/x-icon" href="images/Groene-helm.ico">
 
-<style>:root{ --edition-color: #1f5c42; }</style>
+<!-- Editie 2027 = groen: accenten in titels krijgen een groene gradient (zelfde aanpak als 2026) -->
+<style>:root{ --edition-color: #1f5c42; --red-grad: linear-gradient(135deg, #cdeedb 0%, #5cbf8a 45%, #1f5c42 100%); }</style>
 </head>
 <body>
 
@@ -50,7 +51,7 @@
 
   <section class="page-hero">
     <p class="eyebrow"><span class="eyebrow-dash"></span>Volgende editie<span class="eyebrow-dash"></span></p>
-    <h1 class="page-hero-title">Rally <em class="accent">2027</em></h1>
+    <h1 class="page-hero-title">Rally <em class="accent is-grad">2027</em></h1>
     <p class="page-hero-tagline">9 mei </p>
     <span class="status-pill">Inschrijvingen starten binnenkort</span>
   </section>
@@ -62,24 +63,12 @@
       <p class="eyebrow">Statistieken</p>
       <h2 class="display-s">Rally 2027,<br><em>in cijfers.</em></h2>
     </div>
-  <div class="stat-grid" style="--edition-color:#1f5c42;">
-    <div class="stat-card">
-      <span class="stat-number">50</span>
-      <span class="stat-label">Plaatsen</span>
+    <div class="stat-row">
+      <div><b>50</b><span>Plaatsen</span></div>
+      <div><b>120</b><span>Km</span></div>
+      <div><b>4</b><span>Stops</span></div>
+      <div><b>1</b><span>Onvergetelijke dag</span></div>
     </div>
-    <div class="stat-card">
-      <span class="stat-number">120</span>
-      <span class="stat-label">Km</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-number">4</span>
-      <span class="stat-label">Stops</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-number">1</span>
-      <span class="stat-label">Onvergetelijke dag</span>
-    </div>
-  </div>
    </section>
 
   <section class="section section-alt" id="programma">
@@ -260,7 +249,7 @@
         </ul>
       </aside>
 
-      <form class="contact-form" id="contactForm" action="https://formsubmit.co/Overdrivecarevents@gmail.com" method="POST">
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <div class="form-row">
           <label class="form-field">
             <span>Naam</span>
@@ -279,9 +268,11 @@
           <span>Bericht</span>
           <textarea name="Bericht" rows="5" required></textarea>
         </label>
-        <input type="hidden" name="_subject" value="Nieuw bericht via de Overdrive website">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Web3Forms: berichten gaan naar het e-mailadres dat bij deze access key hoort -->
+        <input type="hidden" name="access_key" value="097a17e2-2591-4c2d-99de-387d5ad6d931">
+        <input type="hidden" name="subject" value="Nieuw bericht via de Overdrive website">
+        <input type="hidden" name="from_name" value="Overdrive website">
+        <input type="checkbox" name="botcheck" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn-primary">Verzenden</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>

@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
-<style>:root{ --edition-color: #2b3fb0; }</style>
+<!-- Editie 2026 = blauw: accenten in titels krijgen de blauwe gradient (zoals luxe-versie) -->
+<style>:root{ --edition-color: #2b3fb0; --red-grad: linear-gradient(135deg, #c9d3ff 0%, #6f86ff 45%, #2b3fb0 100%); }</style>
 </head>
 <body>
 
@@ -49,7 +50,7 @@
 
   <section class="page-hero">
     <p class="eyebrow"><span class="eyebrow-dash"></span>Terugblik<span class="eyebrow-dash"></span></p>
-    <h1 class="page-hero-title">Rally <em class="accent">2026</em></h1>
+    <h1 class="page-hero-title">Rally <em class="accent is-grad">2026</em></h1>
     <p class="page-hero-tagline">17 mei</p>
     <span class="status-pill">Voltooid</span>
   </section>
@@ -61,24 +62,12 @@
       <p class="eyebrow">Statistieken</p>
       <h2 class="display-s">Onze eerste editie,<br><em>in cijfers.</em></h2>
     </div>
-  <div class="stat-grid" style="--edition-color:#2b3fb0;">
-    <div class="stat-card">
-      <span class="stat-number">40</span>
-      <span class="stat-label">Deelnemende wagens</span>
+    <div class="stat-row">
+      <div><b>40</b><span>Deelnemende wagens</span></div>
+      <div><b>150</b><span>Km</span></div>
+      <div><b>3</b><span>Stops</span></div>
+      <div><b>1</b><span>Onvergetelijke dag</span></div>
     </div>
-    <div class="stat-card">
-      <span class="stat-number">150</span>
-      <span class="stat-label">Km</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-number">3</span>
-      <span class="stat-label">Stops</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-number">1</span>
-      <span class="stat-label">Onvergetelijke dag</span>
-    </div>
-  </div>
    </section>
 
 
@@ -140,8 +129,14 @@
     <div class="photo-grid">
       <div class="photo-tile"><img src="images/Rally2026/porsche-1-4.webp" alt="Foto sfeer" loading="lazy" decoding="async"></div>
       <div class="photo-tile"><img src="images/Rally2026/overdrive-1-8.webp" alt="foto zwarte posche" loading="lazy" decoding="async"></div>
-      <div class="photo-tile"><img src="images/Rally2026/OVERDRIVE-1-18.webp" alt="foto twee bmw's" loading="lazy" decoding="async"></div>
       <div class="photo-tile"><img src="images/Rally2026/overdrive-1-19.webp" alt="foto rode auto" loading="lazy" decoding="async"></div>
+      <div class="photo-tile"><img src="images/Rally2026/OVERDRIVE-1-18.webp" alt="foto twee bmw's" loading="lazy" decoding="async"></div>
+      <div class="photo-tile"><img src="images/Rally2026/IMG_9485.webp" alt="foto rode Mercedes" loading="lazy" decoding="async"></div>
+
+      <!-- <div class="photo-tile"><img src="images/Rally2026/IMG_9706.webp" alt="foto Land Rover Defender" loading="lazy" decoding="async"></div> -->
+
+      <div class="photo-tile"><img src="images/Rally2026/overdrive-1-42.webp" alt="foto zilveren Mercedes SL" loading="lazy" decoding="async"></div>
+
       <div class="photo-tile"><img src="images/Rally2026/OVERDRIVE-1-40.webp" alt="Foto rode porsch" loading="lazy" decoding="async"></div>
       <div class="photo-tile"><img src="images/Rally2026/overdrive-1-38.webp" alt="foto sfeer lunch" loading="lazy" decoding="async"></div>
       <div class="photo-tile"><img src="images/Rally2026/overdrive-1-22.webp" alt="foto rij auto's" loading="lazy" decoding="async"></div>
@@ -191,7 +186,7 @@
         </ul>
       </aside>
 
-      <form class="contact-form" id="contactForm" action="https://formsubmit.co/Overdrivecarevents@gmail.com" method="POST">
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <div class="form-row">
           <label class="form-field">
             <span>Naam</span>
@@ -210,9 +205,11 @@
           <span>Bericht</span>
           <textarea name="Bericht" rows="5" required></textarea>
         </label>
-        <input type="hidden" name="_subject" value="Nieuw bericht via de Overdrive website">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Web3Forms: berichten gaan naar het e-mailadres dat bij deze access key hoort -->
+        <input type="hidden" name="access_key" value="097a17e2-2591-4c2d-99de-387d5ad6d931">
+        <input type="hidden" name="subject" value="Nieuw bericht via de Overdrive website">
+        <input type="hidden" name="from_name" value="Overdrive website">
+        <input type="checkbox" name="botcheck" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn-primary">Verzenden</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>

@@ -533,24 +533,25 @@ ul {
   transform: translateY(-2px);
 }
 
-/* ===== Sponsor strip ===== */
+/* ===== Sponsor strip (beweegt via script.js, gebruiker kan slepen/swipen/scrollen) ===== */
 .sfeer-track {
   display: flex;
   gap: 4rem;
   width: max-content;
-  animation: scroll-left 34s linear infinite;
   will-change: transform;
 }
-.sponsor-marquee:hover .sfeer-track {
-  animation-play-state: paused;
+.sponsor-marquee {
+  cursor: grab;
+  touch-action: pan-y; /* verticaal scrollen van de pagina blijft werken op gsm */
+  user-select: none;
+  -webkit-user-select: none;
 }
-@keyframes scroll-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.sponsor-marquee.is-dragging {
+  cursor: grabbing;
+}
+.sponsor-marquee img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 .sponsor-logo {
   max-width: 112px;
@@ -717,7 +718,7 @@ ul {
   100% {
     box-shadow: 0 0 0 10px rgba(232, 188, 136, 0);
   } */
-}
+/* } */
 .event-year {
   font: 400 13px/1 var(--font-mono);
   letter-spacing: 0.14em;
@@ -970,7 +971,41 @@ ul {
   margin: 0 8px;
 }
 
-/* Stats */
+/* Stats: rij grote cijfers met scheidingslijnen (stijl luxe-versie) */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--container);
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+.stat-row div {
+  display: grid;
+  gap: 10px;
+  padding: 40px 0 40px 24px;
+  border-right: 1px solid var(--line);
+}
+.stat-row div:first-child {
+  padding-left: 0;
+}
+.stat-row div:last-child {
+  border-right: 0;
+}
+.stat-row b {
+  font: 400 clamp(64px, 8vw, 130px)/1 var(--font-display);
+}
+.stat-row span {
+  font: 11px var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+@media (max-width: 760px) {
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat-row div:nth-child(2) { border-right: 0; }
+  .stat-row div:nth-child(3) { padding-left: 0; }
+}
+
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -1005,7 +1040,7 @@ ul {
 
 .gallery-link {
   flex-shrink: 0;
-  margin-top: 8px;
+  margin-top: 16px;
   padding: 8px 16px;
 }
 
@@ -1108,6 +1143,15 @@ ul {
 .page-hero-title .accent {
   color: var(--edition-color, var(--red));
 }
+/* Rally 2026: jaartal in de titel met (blauwe) gradient, zoals de luxe-versie */
+.page-hero-title em.accent.is-grad {
+  font-style: italic;
+  padding-right: 0.06em;
+  background: var(--red-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .page-hero-tagline {
   color: var(--muted);
   font-family: var(--font-mono);
@@ -1144,10 +1188,10 @@ ul {
   border-top: none;
 }
 .timeline-time {
-  font-family: var(--font-mono);
-  color: var(--muted);
-  font-size: 0.95rem;
-  padding-top: 2px;
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--sand); /* goud, zoals luxe-versie */
+  align-self: center; /* tijd verticaal in het midden van het programmavak */
 }
 .timeline-content h4 {
   font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--font-display);

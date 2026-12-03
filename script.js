@@ -177,31 +177,98 @@ function updateCountdown() {
 buildGaugeTicks();
 updateCountdown();
 
-// ===== Sponsor strip: keep cloning until the loop has no visible end =====
+// ===== Sponsor strip: loopt automatisch, maar gebruiker kan slepen, swipen of horizontaal scrollen =====
 const track = document.getElementById('sfeerTrack');
 if (track) {
+  const marquee = track.closest('.sponsor-marquee') || track.parentElement;
   const originalItems = Array.from(track.children);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AUTO_SPEED = 40; // px per seconde
+
+  let loopWidth = 0;   // breedte van één set logo's
+  let offset = 0;      // huidige verschuiving
+  let velocity = 0;    // naloop na slepen (px per frame)
+  let hovering = false;
+  let dragging = false;
+  let lastX = 0;
+  let lastMoveTime = 0;
+  let lastFrame = performance.now();
 
   const buildSponsorLoop = () => {
     track.replaceChildren(...originalItems.map((item) => item.cloneNode(true)));
-
-    const originalWidth = track.scrollWidth;
-    const marquee = track.closest('.sponsor-marquee') || track.parentElement;
-    const minWidth = (marquee?.offsetWidth || window.innerWidth) + originalWidth * 2;
-
+    loopWidth = track.scrollWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+    const minWidth = marquee.offsetWidth + loopWidth * 2;
     while (track.scrollWidth < minWidth) {
       originalItems.forEach((item) => track.appendChild(item.cloneNode(true)));
     }
-
-    track.style.setProperty('--marquee-distance', `${originalWidth}px`);
   };
+
+  const render = () => {
+    if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+    track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+  };
+
+  const tick = (now) => {
+    const dt = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+    if (!dragging) {
+      if (Math.abs(velocity) > 0.05) {
+        offset += velocity;
+        velocity *= 0.94;
+      } else if (!hovering && !reduceMotion) {
+        offset += AUTO_SPEED * dt;
+      }
+      render();
+    }
+    requestAnimationFrame(tick);
+  };
+
+  marquee.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  marquee.addEventListener('pointerleave', () => { hovering = false; });
+
+  marquee.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    velocity = 0;
+    lastX = e.clientX;
+    lastMoveTime = performance.now();
+    marquee.classList.add('is-dragging');
+    marquee.setPointerCapture(e.pointerId);
+  });
+  marquee.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    offset -= dx;
+    velocity = -dx;
+    lastMoveTime = performance.now();
+    render();
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (performance.now() - lastMoveTime > 80) velocity = 0; // stilgehouden = geen naloop
+    marquee.classList.remove('is-dragging');
+  };
+  marquee.addEventListener('pointerup', endDrag);
+  marquee.addEventListener('pointercancel', endDrag);
+
+  // Horizontaal scrollen (trackpad of shift + muiswiel); verticaal scrollen blijft de pagina scrollen
+  marquee.addEventListener('wheel', (e) => {
+    const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    if (Math.abs(dx) <= Math.abs(e.deltaY) && !e.shiftKey) return;
+    e.preventDefault();
+    velocity = 0;
+    offset += dx;
+    render();
+  }, { passive: false });
 
   window.addEventListener('load', buildSponsorLoop);
   window.addEventListener('resize', buildSponsorLoop);
   buildSponsorLoop();
+  requestAnimationFrame(tick);
 }
 
-// ===== Contactformulier: verstuurt via FormSubmit naar Overdrive =====
+// ===== Contactformulier: verstuurt via Web3Forms naar Overdrive =====
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   const status = contactForm.querySelector('.form-status');
@@ -214,7 +281,7 @@ if (contactForm) {
     status.textContent = 'Bezig met verzenden…';
 
     try {
-      const res = await fetch(contactForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const res = await fetch(contactForm.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(contactForm),
