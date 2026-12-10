@@ -1626,13 +1626,22 @@ body.nav-open {
 .sponsor-card .sponsor-price + .btn {
   margin-top: 0;
 }
-/* "excl. btw" naast de prijs: klein label in mono, zoals de statistiek-labels */
+/* "excl. btw" naast de prijs + incl.-prijs eronder: klein en ingetogen */
 .sponsor-vat {
-  margin-left: 2px;
-  font: 500 11px var(--font-mono);
-  letter-spacing: 0.18em;
-  color: var(--muted-dim);
+  margin-left: 4px;
+  font: 400 15px var(--font-body);
+  color: var(--muted);
   white-space: nowrap;
+}
+.sponsor-card .sponsor-incl {
+  margin-top: -10px;
+  font: 400 12px var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted-dim);
+ 
+}
+.sponsor-card .sponsor-incl + .btn {
+  margin-top: 0;
 }
 
 /* ===== Hero: datum volgend evenement opvallender ===== */
