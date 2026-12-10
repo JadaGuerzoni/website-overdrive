@@ -226,16 +226,26 @@ if (track) {
   marquee.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
   marquee.addEventListener('pointerleave', () => { hovering = false; });
 
+  // Slepen start pas na een paar pixels beweging, zodat een gewone klik op een logo de link opent
+  let pointerDown = false;
+  let startX = 0;
+  let didDrag = false;
   marquee.addEventListener('pointerdown', (e) => {
-    dragging = true;
+    pointerDown = true;
+    didDrag = false;
+    startX = lastX = e.clientX;
     velocity = 0;
-    lastX = e.clientX;
     lastMoveTime = performance.now();
-    marquee.classList.add('is-dragging');
-    marquee.setPointerCapture(e.pointerId);
   });
   marquee.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+    if (!pointerDown) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - startX) < 6) return;
+      dragging = true;
+      didDrag = true;
+      marquee.classList.add('is-dragging');
+      marquee.setPointerCapture(e.pointerId);
+    }
     const dx = e.clientX - lastX;
     lastX = e.clientX;
     offset -= dx;
@@ -244,11 +254,19 @@ if (track) {
     render();
   });
   const endDrag = () => {
+    pointerDown = false;
     if (!dragging) return;
     dragging = false;
     if (performance.now() - lastMoveTime > 80) velocity = 0; // stilgehouden = geen naloop
     marquee.classList.remove('is-dragging');
   };
+  // Na slepen geen link openen
+  marquee.addEventListener('click', (e) => {
+    if (didDrag) {
+      e.preventDefault();
+      didDrag = false;
+    }
+  }, true);
   marquee.addEventListener('pointerup', endDrag);
   marquee.addEventListener('pointercancel', endDrag);
 

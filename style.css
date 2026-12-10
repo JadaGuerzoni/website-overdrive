@@ -557,6 +557,18 @@ ul {
   max-width: 112px;
   border-radius: 6px;
 }
+a.sponsor-logo {
+  display: block;
+  cursor: pointer;
+  -webkit-user-drag: none;
+  transition: transform 0.3s var(--ease-out), opacity 0.3s;
+}
+a.sponsor-logo:hover {
+  transform: translateY(-3px);
+}
+.sponsor-marquee.is-dragging a.sponsor-logo {
+  cursor: grabbing;
+}
 
 .image-logo {
   border-radius: 8px;
