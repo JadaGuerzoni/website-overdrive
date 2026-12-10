@@ -1614,6 +1614,14 @@ body.nav-open {
 .sponsor-card .sponsor-price + .btn {
   margin-top: 0;
 }
+/* "excl. btw" naast de prijs: klein label in mono, zoals de statistiek-labels */
+.sponsor-vat {
+  margin-left: 2px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--muted-dim);
+  white-space: nowrap;
+}
 
 /* ===== Hero: datum volgend evenement opvallender ===== */
 .hero-date {
